@@ -13,10 +13,10 @@
     "deploy": "gh workflow run deploy-pages.yml --repo systemslibrarian/crypto-lab-bike-vault --ref main"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "typescript": "^5.4.0",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }
