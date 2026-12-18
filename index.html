@@ -193,7 +193,7 @@
       <details class="terms-strip">
         <summary class="terms-summary">Coding-theory terms used on this page (tap to expand)</summary>
         <dl class="terms-list">
-          <div class="term-item"><dt>Syndrome</dt><dd>The result <code>s = H·r</code>. Zero means <code>r</code> is a valid codeword; a non-zero syndrome encodes <em>where</em> the errors are.</dd></div>
+          <div class="term-item"><dt>Syndrome</dt><dd>The result <code>s = H·r</code> lists the unsatisfied parity checks. A zero syndrome means <code>r</code> is a valid codeword. Different error patterns can produce the same syndrome.</dd></div>
           <div class="term-item"><dt>Weight</dt><dd>How many 1-bits a vector has. "Sparse" = low weight; the private rows have weight w/2 (<span data-param="sim-half-w"></span> at this page's simulation parameters, <span data-param="spec-half-w"></span> at spec BIKE Level 1), and the error has weight t.</dd></div>
           <div class="term-item"><dt>Circulant</dt><dd>A square matrix in which each row is the row above it, shifted one step to the right (wrapping around). Fully described by its first row.</dd></div>
           <div class="term-item"><dt>Ring F₂[x]/(xʳ−1)</dt><dd>Polynomials with 0/1 coefficients where <code>xʳ = 1</code>. Multiplying by <code>x</code> is exactly a cyclic shift — so a circulant matrix <em>is</em> a polynomial in this ring.</dd></div>
@@ -210,7 +210,7 @@
 
       <div class="card">
         <h3>Simple Parity Check Example</h3>
-        <p>A parity check matrix <strong>H</strong> defines which bit patterns are valid codewords. If a received word <strong>r</strong> satisfies <code>H · r = 0</code>, it's valid. Otherwise, the non-zero result (the <em>syndrome</em>) reveals where errors occurred.</p>
+        <p>A parity check matrix <strong>H</strong> defines which bit patterns are valid codewords. If a received word <strong>r</strong> satisfies <code>H · r = 0</code>, it passes every check. For a simple example, <code>H = [1 1]</code> gives zero for both <code>00</code> and <code>11</code>. Flipping both bits of <code>00</code> therefore leaves this check satisfied.</p>
         <div class="demo-box" role="group" aria-label="Interactive parity check example">
           <div class="parity-demo">
             <label for="parity-input">Enter 4-bit message:</label>
@@ -377,16 +377,17 @@
         <h3>KEM Flow: Alice → Bob</h3>
         <ol class="kem-flow-list">
           <li><strong>Alice encapsulates:</strong> Using Bob's public key, generates a random error vector <strong>e</strong> of weight t (<span data-param="sim-t"></span> in this simulation; <span data-param="spec-t"></span> at spec BIKE Level 1), computes ciphertext <strong>c = e · [1 | h]ᵀ</strong> and derives shared secret <strong>K</strong> from e.</li>
-          <li><strong>Bob decapsulates:</strong> Using his private key (h₀, h₁), computes syndrome <strong>s = H · cᵀ</strong>, then applies the <strong>Black-Gray-Flip (BGF) decoder</strong> to recover <strong>e</strong>, and derives the same K.</li>
-          <li><strong>Shared secret match:</strong> K<sub>Alice</sub> = K<sub>Bob</sub> — used to key a symmetric cipher.</li>
+          <li><strong>Bob decapsulates:</strong> Computes the initial syndrome <strong>s = c₀ · h₀</strong> and applies the <strong>Black-Gray-Flip (BGF) decoder</strong> to find a candidate error vector. The simulation derives Bob’s candidate key from that vector.</li>
+          <li><strong>Check the result:</strong> The simulation knows Alice’s planted error and compares it with Bob’s candidate after checking the residual syndrome. It offers the key to the AES demo only when both checks pass and the shared secrets match.</li>
         </ol>
+        <p class="note">The <a href="https://bikesuite.org/files/v5.2/BIKE_Spec.2024.10.10.1.pdf#page=10">BIKE v5.2 specification</a> (Table 3) checks the candidate against an error vector regenerated from the recovered message and public-key context. It derives a fallback key if the check fails. The two-sided comparison here is a classroom check.</p>
       </div>
 
       <div class="card">
         <h3>The Black-Gray-Flip Decoder</h3>
-        <p>BIKE uses the <strong>Black-Gray-Flip (BGF)</strong> decoder for decapsulation. The name is the algorithm: <em>Black</em> and <em>Gray</em> are two masks it builds, and the flips it makes to each are what separate BGF from an ordinary threshold bit-flipper. Each of the steps below is a phase you can watch execute in the visualization further down.</p>
+        <p>This simulation uses the earlier <strong>Black-Gray-Flip (BGF)</strong> decoder. BIKE v5.2 specifies BIKE-Flip for decapsulation. The name is the algorithm: <em>Black</em> and <em>Gray</em> are two masks it builds, and the flips it makes to each are what separate BGF from an ordinary threshold bit-flipper. Each of the steps below is a phase you can watch execute in the visualization further down.</p>
         <ol>
-          <li><strong>Compute the syndrome:</strong> s = H · cᵀ. Zero means no errors; every non-zero bit is an unsatisfied parity check.</li>
+          <li><strong>Compute the syndrome:</strong> s = c₀ · h₀. Every 1-bit is an unsatisfied parity check. A zero residual syndrome means the candidate fits the checks. Exact recovery needs a separate check.</li>
           <li><strong>Set the threshold and classify:</strong> T is recomputed from the <em>live</em> syndrome weight each iteration (affine rule, floored at the majority value (d+1)/2 where d = w/2 = <span data-param="sim-half-w"></span> here). Count each bit's unsatisfied checks: counter ≥ T is <strong>Black</strong>; within τ below T is <strong>Gray</strong>.</li>
           <li><strong>Flip every Black bit</strong> — all at once, against the same start-of-iteration syndrome. Gray bits are recorded and deliberately left alone for now.</li>
           <li><strong>Black correction pass</strong> (first iteration): recount against the updated syndrome and <em>un-flip</em> any Black bit that still shows ≥ (d+1)/2 unsatisfied checks. A bit flipped in error usually looks worse afterwards — this is how BGF walks back its own mistakes, and it is the single largest reason its failure rate beats a plain bit-flipping decoder.</li>
@@ -411,7 +412,7 @@
               Error vector weight <strong>t = <span id="encap-weight-val"><span data-param="sim-t"></span></span></strong>
             </label>
             <input type="range" id="encap-weight" class="dfr-slider" min="1" max="40" step="1" aria-describedby="encap-weight-help" />
-            <p id="encap-weight-help" class="help-text">These parameters are provisioned for t = <span data-param="sim-t"></span>. Drag right to plant more errors than the decoder can correct and watch it fail; drag left and it converges in one iteration.</p>
+            <p id="encap-weight-help" class="help-text">These parameters are provisioned for t = <span data-param="sim-t"></span>. Try a larger weight to make decoding failures more likely, or a smaller weight to see how the decoder handles fewer errors.</p>
             <p id="encap-weight-warn" class="tamper-warn" role="status" hidden></p>
           </div>
           <button id="encap-btn" class="btn btn-primary btn-large" aria-label="Encapsulate: generate shared secret and ciphertext">Encapsulate (Alice)</button>
@@ -432,7 +433,7 @@
 
       <div class="card">
         <h3>DFR Lab: Break the Decoder</h3>
-        <p>A decapsulation failure rate is normally a number you are asked to believe. Here it is a number you can produce. Each trial below plants a fresh random error of the weight you choose, forms the real syndrome, runs the real BGF decoder, and checks that it recovered <em>exactly</em> the planted error — a zero syndrome reached with a different error vector still means Alice and Bob derive different secrets, so it counts as a failure. A fresh keypair is drawn every 50 trials, so the result averages over keys instead of reporting one lucky key.</p>
+        <p>A decapsulation failure rate is normally a number you are asked to believe. Here it is a number you can produce. Each trial below plants a fresh random error of the weight you choose, forms the real syndrome, runs the real BGF decoder, and checks exact recovery. A different error vector counts as a failure even when the residual syndrome is zero. A fresh keypair is drawn every 50 trials, so the result averages over keys instead of reporting one lucky key.</p>
         <p class="note">Watch for the <strong>waterfall</strong>: the rate sits near zero while t is inside what the code can correct, turns sharply over a narrow band, and pins at 100%. That knee — not the headline constant — is the shape of every code-based KEM's correctness argument. It is also why choosing r and t is the whole security-versus-correctness tradeoff in BIKE.</p>
         <div id="dfr-lab" role="group" aria-label="Error weight versus measured decoding failure rate"></div>
       </div>

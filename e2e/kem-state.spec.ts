@@ -18,6 +18,8 @@ async function establish(page: Page) {
     if (await page.locator('#kem-match .match-success').isVisible()) break;
   }
   await expect(page.locator('#kem-match .match-success')).toBeVisible();
+  await expect(page.locator('#decap-output')).toContainText('Residual parity checks: all satisfied');
+  await expect(page.locator('#decap-output')).toContainText('Planted error: exact match');
   await expect(page.locator('#aes-section')).toBeVisible();
   await page.locator('#aes-plaintext').fill('verified current KEM');
   await page.locator('#aes-encrypt-btn').click();
@@ -42,6 +44,7 @@ for (const width of [1366, 390]) {
     await unavailable(page);
     await page.locator('#decap-btn').click();
     await expect(page.locator('#kem-match .match-failure')).toBeVisible();
+    await expect(page.locator('#kem-match')).toContainText('This run cannot supply a key to the AES demo');
     await unavailable(page);
     // A programmatic input event cannot bypass the disabled-button guard.
     await page.locator('#aes-plaintext').evaluate(input => {

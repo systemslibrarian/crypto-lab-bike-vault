@@ -302,6 +302,11 @@ function initEncapDecap(): void {
       );
       if (generation !== kemGeneration || currentKeyPair !== keyPair || currentEncap !== encapsulation) return;
 
+      // Both position lists are naturally sorted, including the offset for the second block.
+      const errorPositions = encapsulation.errorPositions;
+      const exactError = result.recoveredError.length === errorPositions.length &&
+        result.recoveredError.every((position, index) => position === errorPositions[index]);
+
       // Render the step-by-step Black-Gray-Flip decoder from the real trace.
       const dvWrap = $('decoder-viz-wrap');
       const dvContainer = $('decoder-viz');
@@ -310,11 +315,12 @@ function initEncapDecap(): void {
         r: SIM_R,
         initialSyndromeWeight: result.initialSyndromeWeight,
         trace: result.trace,
-        success: result.success,
-        errorWeight: currentEncap.errorPositions.length,
+        syndromeIsZero: result.success,
+        exactError,
+        errorWeight: errorPositions.length,
       });
 
-      const aliceHex = toHex(currentEncap.sharedSecret);
+      const aliceHex = toHex(encapsulation.sharedSecret);
       const bobHex = toHex(result.sharedSecret);
       const match = aliceHex === bobHex;
 
@@ -324,14 +330,15 @@ function initEncapDecap(): void {
           <p class="mono output-scroll shared-secret">${bobHex}</p>
 
           <p class="meta">BGF decoder iterations: ${result.decoderIterations}</p>
-          <p class="meta">Decoder ${result.success ? 'converged ✓' : 'did NOT converge ✗'}</p>
+          <p class="meta">Residual parity checks: ${result.success ? 'all satisfied' : 'unsatisfied checks remain'}</p>
+          <p class="meta">Planted error: ${exactError ? 'exact match' : 'different from the recovered error'}</p>
           <p class="meta">Recovered error positions: ${result.recoveredError.length}</p>
           <p class="meta timing">⏱ Decapsulated in ${result.timingMs.toFixed(1)} ms</p>
         </div>
       `;
 
       matchDiv.style.display = 'block';
-      if (match && result.success) {
+      if (match && result.success && exactError) {
         matchDiv.innerHTML = `
           <div class="match-success" role="status">
             <span class="match-icon" aria-hidden="true">✅</span>
@@ -341,15 +348,10 @@ function initEncapDecap(): void {
         sharedSecretForAes = result.sharedSecret;
         showAesSection();
       } else {
-        const tampered = currentEncap.errorPositions.length > SIM_T;
         matchDiv.innerHTML = `
           <div class="match-failure" role="alert">
             <span class="match-icon" aria-hidden="true">❌</span>
-            <span><strong>Shared secrets do NOT match.</strong> ${
-              tampered
-                ? `The error weight was pushed to ${currentEncap.errorPositions.length}, past what these parameters can correct — this is the decoding-failure regime, on purpose.`
-                : `A decoding failure at the parameter set's own t = ${SIM_T}. At these reduced simulation parameters that happens for roughly 0.5% of error patterns; spec BIKE Level 1 targets below 2<sup>−128</sup>.`
-            } Measure the rate yourself in the DFR lab below.</span>
+            <span><strong>Decapsulation check failed.</strong> The shared secrets ${match ? 'match' : 'differ'}. This run cannot supply a key to the AES demo. Try a new sample or measure the failure rate in the DFR lab below.</span>
           </div>
         `;
       }

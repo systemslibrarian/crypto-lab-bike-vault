@@ -22,7 +22,8 @@ export interface DecoderVizData {
   r: number;                    // block size
   initialSyndromeWeight: number;
   trace: BgfStep[];
-  success: boolean;
+  syndromeIsZero: boolean;
+  exactError: boolean;
   errorWeight: number;          // weight of the error vector that was planted
 }
 
@@ -194,6 +195,11 @@ export function renderDecoderViz(container: HTMLElement, data: DecoderVizData): 
   const stage = shell.querySelector<HTMLElement>('.dv-stage')!;
   const outcome = shell.querySelector<HTMLElement>('.dv-outcome')!;
   const playBtn = shell.querySelector<HTMLButtonElement>('[data-act="play"]')!;
+  if (data.trace.length <= 1) {
+    for (const button of shell.querySelectorAll<HTMLButtonElement>('.dv-controls button')) {
+      button.disabled = true;
+    }
+  }
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function paintOutcome(): void {
@@ -203,21 +209,15 @@ export function renderDecoderViz(container: HTMLElement, data: DecoderVizData): 
       outcome.className = 'dv-outcome';
       return;
     }
-    if (data.success) {
-      outcome.className = 'dv-outcome dv-outcome-ok';
-      outcome.textContent = '✓ Syndrome reached zero — the error vector is recovered and the shared secret can be derived.';
-    } else {
-      outcome.className = 'dv-outcome dv-outcome-fail';
-      outcome.textContent =
-        `✗ The decoder stopped with a non-zero syndrome. This is a decoding failure — the visible face of BIKE's non-zero DFR. ` +
-        `The error weight was ${data.errorWeight}; lower it with the error-weight slider (or re-encapsulate) and the decoder converges again.`;
-    }
+    const verdict = describeDecoderOutcome(data);
+    outcome.className = `dv-outcome ${verdict.recovered ? 'dv-outcome-ok' : 'dv-outcome-fail'}`;
+    outcome.textContent = verdict.text;
   }
 
   function render(): void {
     if (data.trace.length === 0) {
-      stage.innerHTML = '<p class="dv-caption">The syndrome was already zero — nothing to decode.</p>';
-      outcome.textContent = '';
+      stage.innerHTML = '<p class="dv-caption">No decoder iterations were recorded.</p>';
+      paintOutcome();
       return;
     }
     stage.innerHTML = renderFrame(data, idx);
@@ -259,4 +259,19 @@ export function renderDecoderViz(container: HTMLElement, data: DecoderVizData): 
 
   render();
   return stop;
+}
+
+export function describeDecoderOutcome({ syndromeIsZero, exactError, errorWeight }: DecoderVizData) {
+  if (!syndromeIsZero) {
+    return {
+      recovered: false,
+      text: `The decoder stopped with unsatisfied parity checks. This run used error weight ${errorWeight}. Try a smaller weight or sample a fresh error at the same weight.`,
+    };
+  }
+  return {
+    recovered: exactError,
+    text: exactError
+      ? 'All parity checks are satisfied. The simulation separately verified that the recovered error matches the planted error.'
+      : 'All parity checks are satisfied, but the recovered error differs from the planted error. Decoding failed.',
+  };
 }
