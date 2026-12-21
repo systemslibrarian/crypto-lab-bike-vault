@@ -6,11 +6,13 @@
   "description": "Interactive browser demo of BIKE (Bit Flipping Key Encapsulation) \u2014 a code-based post-quantum KEM",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "npm run reading:check && tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run && node --test tests/publish-request.test.mjs",
     "test:a11y": "playwright test",
-    "deploy": "gh workflow run deploy-pages.yml --repo systemslibrarian/crypto-lab-bike-vault --ref main"
+    "deploy": "gh workflow run deploy-pages.yml --repo systemslibrarian/crypto-lab-bike-vault --ref main",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

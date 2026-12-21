@@ -2185,3 +2185,20 @@ abbr.term {
    in the button's text has to appear in its name or leave the DOM. */
 .dv-btn[data-act="prev"]::before { content: "\2039\00A0"; }
 .dv-btn[data-act="next"]::after  { content: "\00A0\203A"; }
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 0.12em; }
