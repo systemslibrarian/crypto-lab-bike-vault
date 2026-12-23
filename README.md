@@ -55,20 +55,6 @@ npm run dev
 
 No environment variables are required.
 
-## Related Demos
-
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM, the lattice-based KEM standard, for comparison.
-- [crypto-lab-hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) — another code-based post-quantum KEM (HQC).
-- [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) — Classic McEliece, the conservative code-based KEM.
-- [crypto-lab-ntru-classic](https://systemslibrarian.github.io/crypto-lab-ntru-classic/) — NTRU lattice-based encryption for contrast.
-- [crypto-lab-syndrome-drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/) — decoding-failure / DOOM attacks against BIKE, HQC, and McEliece.
-
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Publishing requests
 
 `npm run deploy` requests the existing `deploy-pages.yml` workflow at `main`.
@@ -80,9 +66,35 @@ actual deployment and the public application. Failed requests retain their nonze
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original QC-MDPC McEliece paper.** Rafael Misoczki, Jean-Pierre Tillich, Nicolas Sendrier and Paulo S. L. M. Barreto. MDPC-McEliece: New McEliece Variants from Moderate Density Parity-Check Codes. IEEE International Symposium on Information Theory (ISIT), 2013. [doi:10.1109/isit.2013.6620590](https://doi.org/10.1109/isit.2013.6620590). Proposes McEliece variants built on moderate-density parity-check codes and on their quasi-cyclic form, reduces their security under stated hypotheses to the decoding problem, and gets compact keys from the quasi-cyclic structure that the Code Primer and Key Gen panels build at reduced parameters.
+- **Black-Gray-Flip decoder.** Nir Drucker, Shay Gueron and Dušan Kostić. QC-MDPC Decoders with Several Shades of Gray. Post-Quantum Cryptography (PQCrypto), 2020. [doi:10.1007/978-3-030-44223-1_3](https://doi.org/10.1007/978-3-030-44223-1_3). QC-MDPC decoder variants named for their Black and Gray bit sets, including the Black-Gray-Flip decoder that the Encap / Decap panel steps through at reduced parameters; BIKE v5.2 itself specifies a later decoder, BIKE-Flip.
+- **Reaction attack on QC-MDPC.** Qian Guo, Thomas Johansson and Paul Stankovski. A Key Recovery Attack on MDPC with CCA Security Using Decoding Errors. Advances in Cryptology (ASIACRYPT), 2016. [doi:10.1007/978-3-662-53887-6_29](https://doi.org/10.1007/978-3-662-53887-6_29). A key-recovery attack on MDPC encryption with CCA security that uses decoding errors, the reaction attack behind this lab's warning that leaking whether decapsulation failed reveals the secret key and the reason the decoding-failure rate measured in the DFR Lab matters.
+- **Weak keys and decryption-failure attack on BIKE.** Tianrui Wang, Anyu Wang and Xiaoyun Wang. Exploring Decryption Failures of BIKE: New Class of Weak Keys and Key Recovery Attacks. Advances in Cryptology (CRYPTO), 2023. [doi:10.1007/978-3-031-38548-3_3](https://doi.org/10.1007/978-3-031-38548-3_3). The class of weak keys and the key-recovery attack that the Encap / Decap and BIKE vs ML-KEM panels cite for a lower bound of about 2^-116.61 on BIKE Level 1's average decryption-failure rate, above its 2^-128 design target.
+- **Timing attack on BIKE decapsulation.** Qian Guo, Clemens Hlauschek, Thomas Johansson, Norman Lahr, Alexander Nilsson and Robin Leander Schröder. Don't Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2022(3), 2022. [doi:10.46586/tches.v2022.i3.223-263](https://doi.org/10.46586/tches.v2022.i3.223-263). Shows that, even with a constant-time decoder, the timing of the constant-weight sampler in BIKE decapsulation tells an attacker whether decoding succeeded, and uses that in the reaction attack above to recover the secret key's distance spectrum from about 5.8 × 10^7 idealized timing queries; this browser simulation makes no constant-time claim.
+- **NIST fourth-round status report.** Gorjan Alagic et al. Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process. NIST IR 8545, 2025. [doi:10.6028/nist.ir.8545](https://doi.org/10.6028/nist.ir.8545). Reports NIST's fourth-round evaluation of BIKE, Classic McEliece, HQC and SIKE and its decision to standardize only HQC, the status behind this page's Not Selected labels for BIKE.
 - **AES component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES construction specification for the component named in the lab.
 - **GCM component.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The authenticated-encryption mode specification for AES-GCM.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/)
+- [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/)
+- [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+- [NTRU Classic](https://systemslibrarian.github.io/crypto-lab-ntru-classic/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

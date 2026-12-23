@@ -651,14 +651,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Original QC-MDPC McEliece paper.</strong> Rafael Misoczki, Jean-Pierre Tillich, Nicolas Sendrier and Paulo S. L. M. Barreto. MDPC-McEliece: New McEliece Variants from Moderate Density Parity-Check Codes. IEEE International Symposium on Information Theory (ISIT), 2013. <a href="https://doi.org/10.1109/isit.2013.6620590" target="_blank" rel="noopener noreferrer">doi:10.1109/isit.2013.6620590</a>. Proposes McEliece variants built on moderate-density parity-check codes and on their quasi-cyclic form, reduces their security under stated hypotheses to the decoding problem, and gets compact keys from the quasi-cyclic structure that the Code Primer and Key Gen panels build at reduced parameters.</li>
+      <li><strong>Black-Gray-Flip decoder.</strong> Nir Drucker, Shay Gueron and Dušan Kostić. QC-MDPC Decoders with Several Shades of Gray. Post-Quantum Cryptography (PQCrypto), 2020. <a href="https://doi.org/10.1007/978-3-030-44223-1_3" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-44223-1_3</a>. QC-MDPC decoder variants named for their Black and Gray bit sets, including the Black-Gray-Flip decoder that the Encap / Decap panel steps through at reduced parameters; BIKE v5.2 itself specifies a later decoder, BIKE-Flip.</li>
+      <li><strong>Reaction attack on QC-MDPC.</strong> Qian Guo, Thomas Johansson and Paul Stankovski. A Key Recovery Attack on MDPC with CCA Security Using Decoding Errors. Advances in Cryptology (ASIACRYPT), 2016. <a href="https://doi.org/10.1007/978-3-662-53887-6_29" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-53887-6_29</a>. A key-recovery attack on MDPC encryption with CCA security that uses decoding errors, the reaction attack behind this lab&#39;s warning that leaking whether decapsulation failed reveals the secret key and the reason the decoding-failure rate measured in the DFR Lab matters.</li>
+      <li><strong>Weak keys and decryption-failure attack on BIKE.</strong> Tianrui Wang, Anyu Wang and Xiaoyun Wang. Exploring Decryption Failures of BIKE: New Class of Weak Keys and Key Recovery Attacks. Advances in Cryptology (CRYPTO), 2023. <a href="https://doi.org/10.1007/978-3-031-38548-3_3" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-38548-3_3</a>. The class of weak keys and the key-recovery attack that the Encap / Decap and BIKE vs ML-KEM panels cite for a lower bound of about 2^-116.61 on BIKE Level 1&#39;s average decryption-failure rate, above its 2^-128 design target.</li>
+      <li><strong>Timing attack on BIKE decapsulation.</strong> Qian Guo, Clemens Hlauschek, Thomas Johansson, Norman Lahr, Alexander Nilsson and Robin Leander Schröder. Don&#39;t Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2022(3), 2022. <a href="https://doi.org/10.46586/tches.v2022.i3.223-263" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2022.i3.223-263</a>. Shows that, even with a constant-time decoder, the timing of the constant-weight sampler in BIKE decapsulation tells an attacker whether decoding succeeded, and uses that in the reaction attack above to recover the secret key&#39;s distance spectrum from about 5.8 × 10^7 idealized timing queries; this browser simulation makes no constant-time claim.</li>
+      <li><strong>NIST fourth-round status report.</strong> Gorjan Alagic et al. Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process. NIST IR 8545, 2025. <a href="https://doi.org/10.6028/nist.ir.8545" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.ir.8545</a>. Reports NIST&#39;s fourth-round evaluation of BIKE, Classic McEliece, HQC and SIKE and its decision to standardize only HQC, the status behind this page&#39;s Not Selected labels for BIKE.</li>
       <li><strong>AES component.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The defining AES construction specification for the component named in the lab.</li>
       <li><strong>GCM component.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The authenticated-encryption mode specification for AES-GCM.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/">HQC Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/">Syndrome Drain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">McEliece Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">Kyber Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ntru-classic/">NTRU Classic</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="site-footer" role="contentinfo">
     <div class="footer-content">

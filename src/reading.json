@@ -1,5 +1,53 @@
 [
   {
+    "label": "Original QC-MDPC McEliece paper",
+    "citation": "Rafael Misoczki, Jean-Pierre Tillich, Nicolas Sendrier and Paulo S. L. M. Barreto. MDPC-McEliece: New McEliece Variants from Moderate Density Parity-Check Codes. IEEE International Symposium on Information Theory (ISIT), 2013.",
+    "doi": "10.1109/isit.2013.6620590",
+    "catalogId": "EP2012-0409",
+    "checkedUtc": "2026-12-23",
+    "note": "Proposes McEliece variants built on moderate-density parity-check codes and on their quasi-cyclic form, reduces their security under stated hypotheses to the decoding problem, and gets compact keys from the quasi-cyclic structure that the Code Primer and Key Gen panels build at reduced parameters."
+  },
+  {
+    "label": "Black-Gray-Flip decoder",
+    "citation": "Nir Drucker, Shay Gueron and Dušan Kostić. QC-MDPC Decoders with Several Shades of Gray. Post-Quantum Cryptography (PQCrypto), 2020.",
+    "doi": "10.1007/978-3-030-44223-1_3",
+    "catalogId": "EP2019-1423",
+    "checkedUtc": "2026-12-23",
+    "note": "QC-MDPC decoder variants named for their Black and Gray bit sets, including the Black-Gray-Flip decoder that the Encap / Decap panel steps through at reduced parameters; BIKE v5.2 itself specifies a later decoder, BIKE-Flip."
+  },
+  {
+    "label": "Reaction attack on QC-MDPC",
+    "citation": "Qian Guo, Thomas Johansson and Paul Stankovski. A Key Recovery Attack on MDPC with CCA Security Using Decoding Errors. Advances in Cryptology (ASIACRYPT), 2016.",
+    "doi": "10.1007/978-3-662-53887-6_29",
+    "catalogId": "EP2016-0858",
+    "checkedUtc": "2026-12-23",
+    "note": "A key-recovery attack on MDPC encryption with CCA security that uses decoding errors, the reaction attack behind this lab's warning that leaking whether decapsulation failed reveals the secret key and the reason the decoding-failure rate measured in the DFR Lab matters."
+  },
+  {
+    "label": "Weak keys and decryption-failure attack on BIKE",
+    "citation": "Tianrui Wang, Anyu Wang and Xiaoyun Wang. Exploring Decryption Failures of BIKE: New Class of Weak Keys and Key Recovery Attacks. Advances in Cryptology (CRYPTO), 2023.",
+    "doi": "10.1007/978-3-031-38548-3_3",
+    "catalogId": "CL3555",
+    "checkedUtc": "2026-12-23",
+    "note": "The class of weak keys and the key-recovery attack that the Encap / Decap and BIKE vs ML-KEM panels cite for a lower bound of about 2^-116.61 on BIKE Level 1's average decryption-failure rate, above its 2^-128 design target."
+  },
+  {
+    "label": "Timing attack on BIKE decapsulation",
+    "citation": "Qian Guo, Clemens Hlauschek, Thomas Johansson, Norman Lahr, Alexander Nilsson and Robin Leander Schröder. Don't Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2022(3), 2022.",
+    "doi": "10.46586/tches.v2022.i3.223-263",
+    "catalogId": "CL1894",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that, even with a constant-time decoder, the timing of the constant-weight sampler in BIKE decapsulation tells an attacker whether decoding succeeded, and uses that in the reaction attack above to recover the secret key's distance spectrum from about 5.8 × 10^7 idealized timing queries; this browser simulation makes no constant-time claim."
+  },
+  {
+    "label": "NIST fourth-round status report",
+    "citation": "Gorjan Alagic et al. Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process. NIST IR 8545, 2025.",
+    "doi": "10.6028/nist.ir.8545",
+    "catalogId": "CL11465",
+    "checkedUtc": "2026-12-23",
+    "note": "Reports NIST's fourth-round evaluation of BIKE, Classic McEliece, HQC and SIKE and its decision to standardize only HQC, the status behind this page's Not Selected labels for BIKE."
+  },
+  {
     "label": "AES component",
     "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
     "doi": "10.6028/NIST.FIPS.197-upd1",

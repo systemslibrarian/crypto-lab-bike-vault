@@ -1,0 +1,7 @@
+[
+  { "id": "hqc-vault", "title": "HQC Vault" },
+  { "id": "syndrome-drain", "title": "Syndrome Drain" },
+  { "id": "mceliece-gate", "title": "McEliece Gate" },
+  { "id": "kyber-vault", "title": "Kyber Vault" },
+  { "id": "ntru-classic", "title": "NTRU Classic" }
+]

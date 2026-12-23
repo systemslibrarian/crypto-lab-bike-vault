@@ -39,6 +39,128 @@
       "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
       "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title."
+    },
+    {
+      "catalogId": "EP2012-0409",
+      "doi": "10.1109/isit.2013.6620590",
+      "title": "MDPC-McEliece: New McEliece variants from Moderate Density Parity-Check codes",
+      "authors": [
+        "Rafael Misoczki",
+        "Jean-Pierre Tillich",
+        "Nicolas Sendrier",
+        "Paulo S. L. M. Barreto"
+      ],
+      "year": 2013,
+      "venue": "IEEE International Symposium on Information Theory (ISIT)",
+      "citation": "Rafael Misoczki, Jean-Pierre Tillich, Nicolas Sendrier and Paulo S. L. M. Barreto. MDPC-McEliece: New McEliece Variants from Moderate Density Parity-Check Codes. IEEE International Symposium on Information Theory (ISIT), 2013.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/isit.2013.6620590",
+      "checkedUtc": "2026-12-23",
+      "catalogYearAtCheck": 2012,
+      "catalogIdentityStatus": "DOI, title and first author Rafael Misoczki matched the Master Catalog row. Catalog year 2012 is the ePrint 2012/409 year; OpenAlex gives 2013, the ISIT paper this DOI names, which the citation uses. The note was checked against the OpenAlex abstract."
+    },
+    {
+      "catalogId": "EP2019-1423",
+      "doi": "10.1007/978-3-030-44223-1_3",
+      "title": "QC-MDPC Decoders with Several Shades of Gray",
+      "authors": [
+        "Nir Drucker",
+        "Shay Gueron",
+        "Dušan Kostić"
+      ],
+      "year": 2020,
+      "venue": "Post-Quantum Cryptography (PQCrypto 2020), Lecture Notes in Computer Science",
+      "citation": "Nir Drucker, Shay Gueron and Dušan Kostić. QC-MDPC Decoders with Several Shades of Gray. Post-Quantum Cryptography (PQCrypto), 2020.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-44223-1_3",
+      "checkedUtc": "2026-12-23",
+      "catalogYearAtCheck": 2019,
+      "catalogIdentityStatus": "DOI, title and first author Nir Drucker matched the Master Catalog row. Catalog year 2019 is the ePrint 2019/1423 year; OpenAlex gives 2020, the proceedings this DOI names, which the citation uses. OpenAlex has no abstract for this paper, so the note keeps to the title and to the Black-Gray-Flip decoder the lab's Encap / Decap panel describes."
+    },
+    {
+      "catalogId": "EP2016-0858",
+      "doi": "10.1007/978-3-662-53887-6_29",
+      "title": "A Key Recovery Attack on MDPC with CCA Security Using Decoding Errors",
+      "authors": [
+        "Qian Guo",
+        "Thomas Johansson",
+        "Paul Stankovski"
+      ],
+      "year": 2016,
+      "venue": "Advances in Cryptology - ASIACRYPT 2016, Lecture Notes in Computer Science",
+      "citation": "Qian Guo, Thomas Johansson and Paul Stankovski. A Key Recovery Attack on MDPC with CCA Security Using Decoding Errors. Advances in Cryptology (ASIACRYPT), 2016.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-53887-6_29",
+      "checkedUtc": "2026-12-23",
+      "catalogYearAtCheck": 2016,
+      "catalogIdentityStatus": "DOI, title, year and first author Qian Guo matched the Master Catalog row (ePrint 2016/858). OpenAlex has no abstract for this paper, so the note keeps to the title and to the reaction-attack warning in the lab's README."
+    },
+    {
+      "catalogId": "CL3555",
+      "doi": "10.1007/978-3-031-38548-3_3",
+      "title": "Exploring Decryption Failures of BIKE: New Class of Weak Keys and Key Recovery Attacks",
+      "authors": [
+        "Tianrui Wang",
+        "Anyu Wang",
+        "Xiaoyun Wang"
+      ],
+      "year": 2023,
+      "venue": "Advances in Cryptology - CRYPTO 2023, Lecture Notes in Computer Science",
+      "citation": "Tianrui Wang, Anyu Wang and Xiaoyun Wang. Exploring Decryption Failures of BIKE: New Class of Weak Keys and Key Recovery Attacks. Advances in Cryptology (CRYPTO), 2023.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-38548-3_3",
+      "checkedUtc": "2026-12-23",
+      "catalogYearAtCheck": 2023,
+      "catalogIdentityStatus": "DOI, title, year and first author Tianrui Wang matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note keeps to the title and to the figures the lab's own panels already cite it for (test/page-claims.test.ts pins them)."
+    },
+    {
+      "catalogId": "CL1894",
+      "doi": "10.46586/tches.v2022.i3.223-263",
+      "title": "Don’t Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE",
+      "authors": [
+        "Qian Guo",
+        "Clemens Hlauschek",
+        "Thomas Johansson",
+        "Norman Lahr",
+        "Alexander Nilsson",
+        "Robin Leander Schröder"
+      ],
+      "year": 2022,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems, 2022(3), pp. 223-263",
+      "citation": "Qian Guo, Clemens Hlauschek, Thomas Johansson, Norman Lahr, Alexander Nilsson and Robin Leander Schröder. Don't Reject This: Key-Recovery Timing Attacks Due to Rejection-Sampling in HQC and BIKE. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2022(3), 2022.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2022.i3.223-263",
+      "checkedUtc": "2026-12-23",
+      "catalogYearAtCheck": 2022,
+      "catalogIdentityStatus": "DOI, title, year and first author Qian Guo matched the Master Catalog row (ePrint 2021/1485). The note was checked against the OpenAlex abstract."
+    },
+    {
+      "catalogId": "CL11465",
+      "doi": "10.6028/nist.ir.8545",
+      "title": "Status report on the fourth round of the NIST post-quantum cryptography standardization process",
+      "authors": [
+        "Gorjan Alagic",
+        "Maxime Bros",
+        "Pierre Ciadoux",
+        "David Cooper",
+        "Quynh H. Dang",
+        "Thinh Dang",
+        "John M. Kelsey",
+        "Jacob Lichtinger",
+        "Yi-Kai Liu",
+        "Carl A. Miller",
+        "Dustin Moody",
+        "René Peralta",
+        "Ray A. Perlner",
+        "Angela Robinson",
+        "Hamilton Silberg",
+        "Daniel Smith-Tone",
+        "Noah D Waller"
+      ],
+      "year": 2025,
+      "venue": "NIST Internal Report 8545",
+      "citation": "Gorjan Alagic et al. Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process. NIST IR 8545, 2025.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.6028/nist.ir.8545",
+      "checkedUtc": "2026-12-23",
+      "catalogYearAtCheck": 2025,
+      "catalogIdentityStatus": "DOI, title, year and first author Gorjan Alagic matched the Master Catalog row. The note was checked against the OpenAlex abstract."
     }
-  ]
+  ],
+  "researchPassUtc": "2026-12-23",
+  "researchPassScope": "Research and attack papers added to Further reading, each checked against its OpenAlex record (title, year, first author) and the Master Catalog row; notes limited to the OpenAlex abstract, or to the title and the lab's own text where OpenAlex has no abstract."
 }
