@@ -164,26 +164,17 @@
     >🌙</button>
   </header>
 
-  <!-- Main content -->
+  <!-- One content column: the exhibits, then Further reading, Related demos and the footer -->
+  <div class="page-column">
   <main id="main-content" role="main">
 
-    <!-- Panel navigation -->
-    <nav class="panel-nav" role="tablist" aria-label="Demo panels">
-      <button class="panel-tab active" data-panel="panel-1" aria-selected="true" role="tab" aria-controls="panel-1" id="tab-1">
-        <span class="tab-number">1</span> Code Primer
-      </button>
-      <button class="panel-tab" data-panel="panel-2" aria-selected="false" role="tab" aria-controls="panel-2" id="tab-2">
-        <span class="tab-number">2</span> Key Gen
-      </button>
-      <button class="panel-tab" data-panel="panel-3" aria-selected="false" role="tab" aria-controls="panel-3" id="tab-3">
-        <span class="tab-number">3</span> Encap / Decap
-      </button>
-      <button class="panel-tab" data-panel="panel-4" aria-selected="false" role="tab" aria-controls="panel-4" id="tab-4">
-        <span class="tab-number">4</span> BIKE vs ML-KEM
-      </button>
-      <button class="panel-tab" data-panel="panel-5" aria-selected="false" role="tab" aria-controls="panel-5" id="tab-5">
-        <span class="tab-number">5</span> Why It Matters
-      </button>
+    <!-- Exhibit strip: the tab list, one numbered cell per panel -->
+    <nav class="exhibit-strip" role="tablist" aria-label="Demo panels">
+      <button class="panel-tab exhibit-strip-item active" data-panel="panel-1" aria-selected="true" role="tab" aria-controls="panel-1" id="tab-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Code Primer</button>
+      <button class="panel-tab exhibit-strip-item" data-panel="panel-2" aria-selected="false" role="tab" aria-controls="panel-2" id="tab-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Key Gen</button>
+      <button class="panel-tab exhibit-strip-item" data-panel="panel-3" aria-selected="false" role="tab" aria-controls="panel-3" id="tab-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Encap / Decap</button>
+      <button class="panel-tab exhibit-strip-item" data-panel="panel-4" aria-selected="false" role="tab" aria-controls="panel-4" id="tab-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> BIKE vs ML-KEM</button>
+      <button class="panel-tab exhibit-strip-item" data-panel="panel-5" aria-selected="false" role="tab" aria-controls="panel-5" id="tab-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Why It Matters</button>
     </nav>
 
     <!-- Panel 1: Code-Based Cryptography Primer -->
@@ -681,12 +672,10 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer class="site-footer" role="contentinfo">
-    <div class="footer-content">
-      <p class="footer-links">Related demos: <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/" target="_blank" rel="noopener noreferrer">ML-KEM, the lattice-based KEM standard, for comparison</a> · <a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/" target="_blank" rel="noopener noreferrer">another code-based post-quantum KEM (HQC)</a> · <a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/" target="_blank" rel="noopener noreferrer">Classic McEliece, the conservative code-based KEM</a> · <a href="https://systemslibrarian.github.io/crypto-lab-ntru-classic/" target="_blank" rel="noopener noreferrer">NTRU lattice-based encryption for contrast</a> · <a href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/" target="_blank" rel="noopener noreferrer">decoding-failure / DOOM attacks against BIKE, HQC, and McEliece</a></p>
-      <p class="footer-verse">Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-    </div>
+<footer class="scripture-footer">
+    <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
   </footer>
+  </div>
 
   <script type="module" src="/src/main.ts"></script>
 </body>
