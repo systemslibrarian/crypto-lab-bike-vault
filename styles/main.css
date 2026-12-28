@@ -2129,7 +2129,7 @@ abbr.term {
 
 /* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
    they point at this lab's own colours. */
-.cl-hero + .challenge-callout { margin: 1.25rem 0 0; border: 1px solid var(--accent); background: var(--bg-card); }
+.cl-hero + .challenge-callout { box-sizing: border-box; width: min(calc(100% - 2rem), calc(var(--content-max) - 2rem)); margin: 1.25rem auto 0; border: 1px solid var(--accent); background: var(--bg-card); }
 .cl-hero + .challenge-callout a { color: var(--accent); font-weight: 700; }
 #challenge {
   --student-accent: var(--accent);
@@ -2166,6 +2166,8 @@ abbr.term {
 }
 #challenge details { padding: .8rem 1rem; }
 #challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+/* The panel is narrow here, and three columns were too tight for the word Interrupted. */
+#challenge .ledger.student-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* This lab removes the browser's margins everywhere. The panel's text needs them back. */
 :where(#challenge) :is(h3, h4, p, ul, ol, dl, pre) { margin: revert; }
 :where(#challenge) :is(ul, ol) { padding: revert; }
