@@ -20,6 +20,29 @@ The message panel demonstrates key establishment followed by authenticated encry
 - Prototype educational workflows that pair a KEM with symmetric encryption. The demo shows how BIKE output can feed AES-256-GCM in an end-to-end sequence.
 - Do NOT use this implementation for production cryptography. It is explicitly an illustrative browser simulation and not a hardened, validated BIKE deployment.
 
+## Challenge: Where Is the Knee?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-bike-vault/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| six runs, each with a block size `r` and an error weight `t`, and the failure rates that were measured at `r` = 587 | a list of six words: `"floor"`, `"knee"` or `"saturation"` |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then plants 100 fresh errors for each run, each under a fresh private key, and counts how often the page's own Black-Gray-Flip decoder fails.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It scales `t` with the block size, because the errors in each check decide. |
+| The starter, which answers `"floor"` for everything | none | In every game each of the three words is right at least once. |
+| A program that reads the curve without scaling | none | In every game the block size moves some run to another part of the curve. |
+| The best guess without the facts | 1 in 540 | The answers are drawn first, and the 540 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The runs keep clear of the borders between the words. A right rule loses to bad luck in fewer than 1 of 250,000 games.
+
+The rules of the game are in `src/challenge/where-is-the-knee.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `bike-vault-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## Live Demo
 
 **[systemslibrarian.github.io/crypto-lab-bike-vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/)**
@@ -54,6 +77,17 @@ npm run dev
 ```
 
 No environment variables are required.
+
+## Tests
+
+`npm test` runs the Python kit's tests, the unit tests and the tests of the publishing request. `npm run test:a11y` runs the browser tests.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 14 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Publishing requests
 

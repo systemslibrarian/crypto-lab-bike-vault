@@ -15,7 +15,7 @@ import { boot, revealAll, scan, settle } from './gate';
  * See gate.ts for why nothing is injected into the page before a scan.
  */
 
-const PANELS = [1, 2, 3, 4, 5] as const;
+const PANELS = [1, 2, 3, 4, 5, 'challenge'] as const;
 
 for (const theme of ['dark'] as const) {
   test(`no WCAG A/AA violations in ${theme} theme, every panel`, async ({ page }) => {

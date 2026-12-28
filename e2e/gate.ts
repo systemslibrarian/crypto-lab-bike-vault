@@ -86,11 +86,14 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await settle(page);
 }
 
-/** Open every native disclosure and every class-toggled tab panel. */
+/**
+ * Open every native disclosure and every class-toggled tab panel.
+ * The Challenge has its own axe tests in challenge.spec.ts, so it is left out here.
+ */
 export async function revealAll(page: Page): Promise<void> {
   await page.evaluate(() => {
-    for (const d of document.querySelectorAll('details')) (d as HTMLDetailsElement).open = true;
-    for (const p of document.querySelectorAll('.panel')) {
+    for (const d of document.querySelectorAll('details:not(#challenge *)')) (d as HTMLDetailsElement).open = true;
+    for (const p of document.querySelectorAll('.panel:not(#panel-challenge)')) {
       p.classList.add('active');
       p.removeAttribute('hidden');
     }

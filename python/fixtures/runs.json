@@ -1,0 +1,25 @@
+{
+ "about": "Runs whose answers were worked out by hand. Each error weight is turned into the weight that puts equally many errors into each check at r = 587, and this weight is looked up in the measured curve. The page and the kit both have to reproduce them by decoding.",
+ "games": [
+  {
+   "runs": [
+    {"r": 293, "t": 7, "same_at_587": 14.0, "kind": "floor", "why": "7 x 587 / 293 = 14.0. The curve has 0.5% at 13 and 1.7% at 16."},
+    {"r": 293, "t": 12, "same_at_587": 24.0, "kind": "knee", "why": "12 x 587 / 293 = 24.0, between 29% at 23 and 54% at 25. At r = 587 the weight 12 itself would still be on the floor."},
+    {"r": 293, "t": 18, "same_at_587": 36.1, "kind": "saturation", "why": "18 x 587 / 293 = 36.1, past the last point of the curve, where every decode failed. At r = 587 the weight 18 would be on the floor."},
+    {"r": 653, "t": 18, "same_at_587": 16.2, "kind": "floor", "why": "18 x 587 / 653 = 16.2, next to 1.7% at 16. The same 18 errors as in the run before, in a bigger block."},
+    {"r": 653, "t": 27, "same_at_587": 24.3, "kind": "knee", "why": "27 x 587 / 653 = 24.3, between 29% and 54%. At r = 587 the weight 27 is at 80%."},
+    {"r": 653, "t": 40, "same_at_587": 36.0, "kind": "saturation", "why": "40 x 587 / 653 = 36.0, past the last point of the curve."}
+   ]
+  },
+  {
+   "runs": [
+    {"r": 353, "t": 15, "same_at_587": 24.9, "kind": "knee", "why": "15 x 587 / 353 = 24.9, next to 54% at 25. Without the scaling, 15 errors would be read as the floor."},
+    {"r": 541, "t": 15, "same_at_587": 16.3, "kind": "floor", "why": "15 x 587 / 541 = 16.3, next to 1.7% at 16."},
+    {"r": 419, "t": 24, "same_at_587": 33.6, "kind": "saturation", "why": "24 x 587 / 419 = 33.6, between 99% at 31 and 100% at 34. Without the scaling, 24 errors would be read as the knee."},
+    {"r": 541, "t": 23, "same_at_587": 25.0, "kind": "knee", "why": "23 x 587 / 541 = 25.0, where 54% was measured."},
+    {"r": 479, "t": 13, "same_at_587": 15.9, "kind": "floor", "why": "13 x 587 / 479 = 15.9, next to 1.7% at 16."},
+    {"r": 479, "t": 27, "same_at_587": 33.1, "kind": "saturation", "why": "27 x 587 / 479 = 33.1, between 99% at 31 and 100% at 34."}
+   ]
+  }
+ ]
+}

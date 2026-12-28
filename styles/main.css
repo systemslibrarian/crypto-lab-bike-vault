@@ -2127,6 +2127,49 @@ abbr.term {
 .dv-btn[data-act="prev"]::before { content: "\2039\00A0"; }
 .dv-btn[data-act="next"]::after  { content: "\00A0\203A"; }
 
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1.25rem 0 0; border: 1px solid var(--accent); background: var(--bg-card); }
+.cl-hero + .challenge-callout a { color: var(--accent); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: #8bbcfb;
+  --student-accent-ink: var(--on-accent);
+  --student-bg: var(--bg-primary);
+  --student-bg-raised: var(--bg-secondary);
+  --student-surface: var(--bg-card);
+  --student-surface-2: var(--bg-input);
+  --student-surface-3: var(--bg-code);
+  --student-border: var(--border-strong);
+  --student-border-strong: #8d91b3;
+  --student-text: var(--text-primary);
+  --student-text-dim: #c3c6d4;
+  --student-text-muted: var(--text-secondary);
+  --student-neutral: var(--text-secondary);
+  --student-neutral-bg: var(--bg-secondary);
+  --student-ok: var(--success);
+  --student-ok-bg: #10291f;
+  --student-ok-ink: var(--text-primary);
+  --student-warning: var(--warning);
+  --student-warning-bg: #2c2412;
+  --student-alarm: #f98a8a;
+  --student-alarm-bg: #331a1f;
+  --student-alarm-ink: var(--text-primary);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+/* This lab removes the browser's margins everywhere. The panel's text needs them back. */
+:where(#challenge) :is(h3, h4, p, ul, ol, dl, pre) { margin: revert; }
+:where(#challenge) :is(ul, ol) { padding: revert; }
+
 /* --- The end of the page: Further reading, Related demos, scripture footer --- */
 #further-reading,
 .related-demos,

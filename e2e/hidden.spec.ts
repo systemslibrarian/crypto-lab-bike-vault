@@ -20,7 +20,7 @@ import { boot } from './gate';
  * one, which lives inside panel 3.
  */
 
-const PANELS = [1, 2, 3, 4, 5] as const;
+const PANELS = [1, 2, 3, 4, 5, 'challenge'] as const;
 
 /** Every element carrying `hidden` that is nonetheless painting. */
 async function painted(page: Page) {

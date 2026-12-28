@@ -13,6 +13,7 @@ import { renderKeyViz } from './keyviz';
 import { renderDecoderViz } from './decoderviz';
 import { renderDfrLab, MAX_ERROR_WEIGHT } from './dfrlab';
 import { initPanels, initTheme } from './ui';
+import { mountBikeVaultChallenge } from './student-challenge';
 
 // --- State ---
 let currentKeyPair: BikeKeyPair | null = null;
@@ -479,4 +480,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initDfrLab();
   initAes();
   initCompare();
+  // The callout, #challenge and shared programs open the Challenge's own tab.
+  mountBikeVaultChallenge($('challenge'), () => $('tab-challenge').click());
 });

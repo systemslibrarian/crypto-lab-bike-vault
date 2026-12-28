@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:30:27.245Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "3e7957e7e276744cfc3314986f70bbb489de7f6ae02a2674ac3279c77a184521",
+  "baselineArtifactSha256": "bd7ca44aa8aa48050193b7a4baed5354205dce8e85bf54f0f44bf6f8d7c4072b",
+  "restoredArtifactSha256": "bd7ca44aa8aa48050193b7a4baed5354205dce8e85bf54f0f44bf6f8d7c4072b",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "1575518ebfb6ad1bedea3f9f1b9755950e52c8b22916654d175b9280178d8ad2",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/where-is-the-knee.ts",
+      "artifactSha256": "c7b1848b967c4f0187c329de9a35abe70ad4a98ed0987623daf18ddb42643cfe",
+      "failedTest": "is won in fresh games by scaling with the block size, and never by reading the curve as it is"
+    },
+    {
+      "name": "the paper rule ignores the block size",
+      "file": "src/challenge/where-is-the-knee.ts",
+      "artifactSha256": "020ba0303fd0df82b9ec8b82e8a6d4469c9143f85dd56a11496939bc888194c5",
+      "failedTest": "reproduces every run that was worked out by hand, with the real decoder"
+    },
+    {
+      "name": "every run uses the block size of the page",
+      "file": "src/challenge/where-is-the-knee.ts",
+      "artifactSha256": "4e30901d52c3893abb136ddc3390e0f51ec25bcf6599970a5176d1fb15c9aefc",
+      "failedTest": "reproduces every run that was worked out by hand, with the real decoder"
+    },
+    {
+      "name": "the successes are counted instead of the failures",
+      "file": "src/challenge/where-is-the-knee.ts",
+      "artifactSha256": "8a170f0e7cd0b943afdefb3811c490747282294be77d22daa2dd83beed064e08",
+      "failedTest": "reproduces every run that was worked out by hand, with the real decoder"
+    }
+  ],
+  "allKilled": true
+}

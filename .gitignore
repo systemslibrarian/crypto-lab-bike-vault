@@ -4,3 +4,4 @@ dist/
 /playwright-report/
 .pw-browsers/
 chat.md
+__pycache__/
