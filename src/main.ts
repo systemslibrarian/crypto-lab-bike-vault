@@ -224,7 +224,7 @@ function initEncapDecap(): void {
       if (tamperWarn) {
         tamperWarn.hidden = currentErrorWeight <= SIM_T;
         tamperWarn.textContent =
-          `t = ${currentErrorWeight} is above the ${SIM_T} these parameters are provisioned for — the decoder is now being asked to correct more errors than it can. Expect failures.`;
+          `t = ${currentErrorWeight} is above the ${SIM_T} these parameters are provisioned for. The further above ${SIM_T} you go, the more often the decoder fails.`;
       }
     };
     tamper.addEventListener('input', syncTamper);

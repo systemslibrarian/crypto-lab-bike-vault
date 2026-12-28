@@ -142,7 +142,7 @@ function renderFrame(data: DecoderVizData, idx: number): string {
 
       <ol class="dv-phases">${phases.join('')}</ol>
       ${step.masked
-        ? '<p class="dv-phase-note">The two masked passes run on the <strong>first iteration only</strong> — that is exactly what the BIKE specification prescribes, and it is what separates BGF from a plain bit-flipping decoder.</p>'
+        ? '<p class="dv-phase-note">The two masked passes run on the <strong>first iteration only</strong> — that is how the BGF decoder is defined, and it is what separates BGF from a plain bit-flipping decoder.</p>'
         : '<p class="dv-phase-note">Later iterations are plain threshold flips: the Black and Gray correction passes belong to iteration 1.</p>'}
 
       <div class="dv-blocks">

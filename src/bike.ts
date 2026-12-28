@@ -415,7 +415,7 @@ export function grayBand(d: number): number {
   return Math.max(1, Math.round((3 * d) / SPEC_D));
 }
 
-/** Number of BGF iterations (NbIter in the BIKE spec). */
+/** Number of BGF iterations in this simulation. BIKE specification v5.0 runs 5 (NbIter). */
 export const BGF_ITERATIONS = 10;
 
 /**
@@ -456,7 +456,8 @@ export interface BgfStep {
 }
 
 /**
- * Black-Gray-Flip Decoder — BGF as specified in the BIKE submission (Algorithm 1).
+ * Black-Gray-Flip Decoder — BGF as published by Drucker, Gueron and Kostić (ePrint 2019/1423, Algorithm 3).
+ * BIKE specification v5.0 (Algorithm 1) uses (d+1)/2 + 1 in the two masked passes. Version 5.2 uses BIKE-Flip instead.
  *
  *   for i in 0 .. NbIter−1:
  *     T ← computeThreshold(|s|)
