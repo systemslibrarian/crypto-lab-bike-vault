@@ -49,6 +49,12 @@ test.describe('Python Challenge, this lab', () => {
     const received = page.getByRole('region', { name: 'What your program received' });
     await expect(received).toContainText('measured');
     await expect(received).toHaveAttribute('tabindex', '0');
+    // The record and the worked solution have their own boxes, so their code carries no inline-code chip.
+    for (const boxed of ['.student-query code', 'pre code']) {
+      const code = page.locator(`#challenge ${boxed}`).first();
+      await expect(code).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(code).toHaveCSS('padding-left', '0px');
+    }
     await page.locator('#student-python-reference summary').click();
     await expect(page.locator('#student-python-reference')).toContainText('predict(scenario) returns a list of 6 words');
   });
