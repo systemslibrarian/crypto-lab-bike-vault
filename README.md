@@ -41,7 +41,7 @@ The page counts wins over 10 to 20 fresh games and shows the success rate with a
 
 The rules of the game are in `src/challenge/where-is-the-knee.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
 
-**Python kit.** The panel links to `bike-vault-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
+**Python kit.** The panel links to `bike-vault-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## Live Demo
 
